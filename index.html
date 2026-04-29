@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Fundamentals — Complete Teacher's Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Recursive:wght@300;400;500;600&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg: #060810;
+  --surface: #0d1117;
+  --surface2: #111827;
+  --border: #1f2937;
+  --border2: #374151;
+  --ink: #f0f6fc;
+  --ink2: #8b949e;
+  --ink3: #6e7681;
+  --d1: #3b82f6;
+  --d2: #10b981;
+  --d3: #f59e0b;
+  --d4: #ec4899;
+  --d1l: rgba(59,130,246,0.1);
+  --d2l: rgba(16,185,129,0.1);
+  --d3l: rgba(245,158,11,0.1);
+  --d4l: rgba(236,72,153,0.1);
+  --d1b: rgba(59,130,246,0.3);
+  --d2b: rgba(16,185,129,0.3);
+  --d3b: rgba(245,158,11,0.3);
+  --d4b: rgba(236,72,153,0.3);
+  --sql: #60a5fa;
+  --nosql: #34d399;
+  --answer-bg: #1a1500;
+  --answer-border: #92400e;
+  --answer-text: #fef3c7;
+  --code-bg: #010409;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Recursive', sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* NAV */
+.sidenav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 230px;
+  height: 100vh;
+  background: #060810;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 100;
+  padding: 0 0 40px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.sidenav-logo {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.sidenav-logo-title {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.sidenav-logo-sub {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.1em;
+}
+.nav-section {
+  padding: 16px 20px 4px;
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+.nav-item {
+  display: block;
+  padding: 6px 20px;
+  font-size: 12px;
+  color: var(--ink3);
+  text-decoration: none;
+  transition: all 0.12s;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+.nav-item:hover { color: var(--ink); background: var(--surface); }
+.nav-item.day { color: var(--ink2); font-weight: 500; font-size: 12.5px; }
+.nav-item.d1:hover,.nav-item.d1.active { color: var(--d1); border-left-color: var(--d1); }
+.nav-item.d2:hover,.nav-item.d2.active { color: var(--d2); border-left-color: var(--d2); }
+.nav-item.d3:hover,.nav-item.d3.active { color: var(--d3); border-left-color: var(--d3); }
+.nav-item.d4:hover,.nav-item.d4.active { color: var(--d4); border-left-color: var(--d4); }
+
+/* MAIN */
+.main { margin-left: 230px; }
+
+/* HERO */
+.hero {
+  padding: 80px 64px 64px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(59,130,246,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(16,185,129,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--d1);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-eyebrow::before { content: '//'; color: var(--ink3); }
+.hero-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+.hero-title .accent-blue { color: var(--d1); }
+.hero-title .accent-green { color: var(--d2); }
+.hero-sub {
+  font-size: 14.5px;
+  color: var(--ink2);
+  max-width: 560px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.hero-stat-num {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.s1 .hero-stat-num { color: var(--d1); }
+.s2 .hero-stat-num { color: var(--d2); }
+.s3 .hero-stat-num { color: var(--d3); }
+.s4 .hero-stat-num { color: var(--d4); }
+
+/* CONTENT */
+.content {
+  max-width: 900px;
+  padding: 0 64px 120px;
+  margin: 0 auto;
+}
+
+/* DAY SECTION */
+.day-section { padding-top: 72px; }
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.day-chip {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.day-1 .day-chip { background: var(--d1l); color: var(--d1); border: 1px solid var(--d1b); }
+.day-2 .day-chip { background: var(--d2l); color: var(--d2); border: 1px solid var(--d2b); }
+.day-3 .day-chip { background: var(--d3l); color: var(--d3); border: 1px solid var(--d3b); }
+.day-4 .day-chip { background: var(--d4l); color: var(--d4); border: 1px solid var(--d4b); }
+.day-track {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.1em;
+}
+.day-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.day-1 .day-title { color: var(--d1); }
+.day-2 .day-title { color: var(--d2); }
+.day-3 .day-title { color: var(--d3); }
+.day-4 .day-title { color: var(--d4); }
+.day-tagline {
+  font-size: 14.5px;
+  color: var(--ink2);
+  max-width: 640px;
+  line-height: 1.8;
+  margin-bottom: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* SEC HEADINGS */
+.sec-heading {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 44px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.sub-heading {
+  font-family: 'Fira Code', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink3);
+  margin: 28px 0 12px;
+}
+
+/* PROSE */
+p { color: var(--ink2); margin-bottom: 14px; font-size: 14.5px; line-height: 1.8; }
+p strong { color: var(--ink); font-weight: 600; }
+p em { color: var(--ink); font-style: italic; }
+a { color: var(--d1); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ANALOGY */
+.analogy {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ink2);
+  border-radius: 0 8px 8px 0;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+.analogy-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink3);
+  margin-bottom: 8px;
+}
+.analogy p { margin: 0; }
+
+/* REAL WORLD */
+.real-world {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.rw-header {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rw-dot { width: 8px; height: 8px; border-radius: 50%; }
+.rw-title-text {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.rw-body { padding: 20px 24px; }
+.rw-scenario {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.rw-item {
+  display: flex;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--ink2);
+  margin-bottom: 10px;
+  line-height: 1.65;
+}
+.rw-item:last-child { margin-bottom: 0; }
+.rw-bullet {
+  flex-shrink: 0;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* STEP BOX */
+.steps { counter-reset: step; display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  transition: border-color 0.15s;
+}
+.step:hover { border-color: var(--border2); }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.day-1 .step-num { background: var(--d1l); color: var(--d1); border: 1px solid var(--d1b); }
+.day-2 .step-num { background: var(--d2l); color: var(--d2); border: 1px solid var(--d2b); }
+.day-3 .step-num { background: var(--d3l); color: var(--d3); border: 1px solid var(--d3b); }
+.day-4 .step-num { background: var(--d4l); color: var(--d4); border: 1px solid var(--d4b); }
+.step-content { flex: 1; }
+.step-title { font-weight: 600; color: var(--ink); font-size: 13.5px; margin-bottom: 4px; }
+.step-desc { font-size: 13px; color: var(--ink2); line-height: 1.65; margin: 0; }
+.step-desc code { font-family: 'Fira Code', monospace; font-size: 12px; background: var(--surface2); padding: 2px 6px; border-radius: 4px; color: var(--d3); }
+
+/* CODE */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.code-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.code-lang {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.lang-sql { background: rgba(96,165,250,0.1); color: var(--sql); border: 1px solid rgba(96,165,250,0.2); }
+.lang-nosql { background: rgba(52,211,153,0.1); color: var(--nosql); border: 1px solid rgba(52,211,153,0.2); }
+.lang-conn { background: rgba(245,158,11,0.1); color: var(--d3); border: 1px solid rgba(245,158,11,0.2); }
+.lang-json { background: rgba(16,185,129,0.1); color: var(--d2); border: 1px solid rgba(16,185,129,0.2); }
+.lang-shell { background: rgba(236,72,153,0.1); color: var(--d4); border: 1px solid rgba(236,72,153,0.2); }
+.code-body { padding: 20px; overflow-x: auto; }
+.code-body pre {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: #e6edf3;
+  line-height: 1.8;
+  white-space: pre;
+}
+/* SQL syntax */
+.kw { color: #ff7b72; font-weight: 600; }
+.kw2 { color: #79c0ff; }
+.str { color: #a5d6ff; }
+.num { color: #f2cc60; }
+.cm { color: #3d444d; font-style: italic; }
+.fn { color: #d2a8ff; }
+.op { color: #ff7b72; }
+.tbl { color: #ffa657; }
+.col { color: #e6edf3; }
+.type { color: #7ee787; }
+/* NoSQL / JSON */
+.jk { color: #79c0ff; }
+.jv { color: #a5d6ff; }
+.jn { color: #f2cc60; }
+.jb { color: #ff7b72; }
+.jnull { color: #d2a8ff; }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th {
+  background: var(--surface2);
+  color: var(--ink2);
+  text-align: left;
+  padding: 11px 14px;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-bottom: 1px solid var(--border2);
+  font-weight: 500;
+}
+td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--ink2); vertical-align: top; font-size: 13.5px; line-height: 1.6; }
+tr:last-child td { border-bottom: none; }
+td strong { color: var(--ink); font-weight: 600; }
+td code { font-family: 'Fira Code', monospace; font-size: 11.5px; background: var(--surface2); padding: 1px 6px; border-radius: 4px; color: var(--d3); }
+
+/* INFO BOX */
+.info-box {
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  border: 1px solid;
+}
+.info-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+.info-content { flex: 1; }
+.info-title { font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
+.info-text { font-size: 13px; line-height: 1.65; }
+.info-text a { font-weight: 500; }
+.info-box.tip { background: rgba(16,185,129,0.05); border-color: rgba(16,185,129,0.2); }
+.info-box.tip .info-title, .info-box.tip { color: #6ee7b7; }
+.info-box.tip .info-text { color: #a7f3d0; }
+.info-box.warn { background: rgba(245,158,11,0.05); border-color: rgba(245,158,11,0.2); }
+.info-box.warn .info-title { color: #fcd34d; }
+.info-box.warn .info-text { color: #fde68a; }
+.info-box.link { background: rgba(59,130,246,0.05); border-color: rgba(59,130,246,0.2); }
+.info-box.link .info-title { color: #93c5fd; }
+.info-box.link .info-text { color: #bfdbfe; }
+.info-box.link .info-text a { color: #60a5fa; }
+
+/* COMPARISON GRID */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+.compare-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.compare-card-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.compare-card-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.compare-card-sub {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--ink3);
+}
+.compare-card.sql .compare-card-header { border-top: 3px solid var(--sql); }
+.compare-card.nosql .compare-card-header { border-top: 3px solid var(--nosql); }
+.compare-card.sql .compare-card-title { color: var(--sql); }
+.compare-card.nosql .compare-card-title { color: var(--nosql); }
+.compare-card-body { padding: 16px 18px; }
+.compare-item {
+  font-size: 13px;
+  color: var(--ink2);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.55;
+}
+.compare-item:last-child { border-bottom: none; padding-bottom: 0; }
+.ci-dot { flex-shrink: 0; margin-top: 4px; width: 6px; height: 6px; border-radius: 50%; }
+.sql .ci-dot { background: var(--sql); }
+.nosql .ci-dot { background: var(--nosql); }
+
+/* DB TABLE VISUAL */
+.db-table-visual {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.db-table-visual .dbt-header {
+  background: var(--surface2);
+  padding: 10px 16px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--ink3);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dbt-icon { font-size: 14px; }
+.dbt-title { color: var(--ink2); font-weight: 500; }
+.dbt-inner { overflow-x: auto; }
+.dbt-inner table { border-collapse: collapse; width: 100%; }
+.dbt-inner th {
+  background: rgba(59,130,246,0.1);
+  color: var(--sql);
+  padding: 10px 16px;
+  font-size: 11px;
+  border-bottom: 1px solid var(--d1b);
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+.dbt-inner th.pk { background: rgba(245,158,11,0.1); color: var(--d3); border-bottom-color: var(--d3b); }
+.dbt-inner th.fk { background: rgba(16,185,129,0.1); color: var(--d2); border-bottom-color: var(--d2b); }
+.dbt-inner td { padding: 9px 16px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); font-size: 12.5px; color: var(--ink2); white-space: nowrap; }
+.dbt-inner td.pk-val { color: var(--d3); font-weight: 600; font-family: 'Fira Code', monospace; }
+.dbt-inner td.fk-val { color: var(--d2); font-family: 'Fira Code', monospace; }
+.dbt-inner td.str-val { color: #a5d6ff; }
+.dbt-inner td.num-val { color: var(--num); font-family: 'Fira Code', monospace; }
+.dbt-inner tr:last-child td { border-bottom: none; }
+.dbt-inner th:last-child, .dbt-inner td:last-child { border-right: none; }
+.dbt-legend { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; gap: 20px; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-family: 'Fira Code', monospace; font-size: 10px; color: var(--ink3); }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+/* ASSIGNMENT */
+.assignment-box {
+  border-radius: 10px;
+  padding: 28px;
+  margin-top: 40px;
+  border: 1px solid;
+}
+.day-1 .assignment-box { background: rgba(59,130,246,0.04); border-color: var(--d1b); }
+.day-2 .assignment-box { background: rgba(16,185,129,0.04); border-color: var(--d2b); }
+.day-3 .assignment-box { background: rgba(245,158,11,0.04); border-color: var(--d3b); }
+.day-4 .assignment-box { background: rgba(236,72,153,0.04); border-color: var(--d4b); }
+.assignment-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.day-1 .assignment-label { color: var(--d1); }
+.day-2 .assignment-label { color: var(--d2); }
+.day-3 .assignment-label { color: var(--d3); }
+.day-4 .assignment-label { color: var(--d4); }
+.assignment-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+.q-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.q-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.q-num {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.day-1 .q-num { color: var(--d1); }
+.day-2 .q-num { color: var(--d2); }
+.day-3 .q-num { color: var(--d3); }
+.day-4 .q-num { color: var(--d4); }
+.q-text { font-size: 13.5px; color: var(--ink); line-height: 1.65; }
+.q-text code { font-family: 'Fira Code', monospace; font-size: 12px; background: var(--surface2); padding: 1px 6px; border-radius: 4px; color: var(--d3); }
+
+/* ANSWER KEY */
+.answer-key {
+  background: var(--answer-bg);
+  border: 1px solid var(--answer-border);
+  border-radius: 10px;
+  padding: 28px;
+  margin-top: 16px;
+}
+.ak-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--d3);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.ak-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--answer-text);
+  margin-bottom: 20px;
+}
+.answer-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(146,64,14,0.3);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.answer-item:last-child { margin-bottom: 0; }
+.answer-q {
+  font-family: 'Fira Code', monospace;
+  font-size: 10.5px;
+  color: var(--d3);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.answer-text { font-size: 13.5px; color: var(--answer-text); line-height: 1.7; }
+.answer-text strong { color: #fff; }
+.answer-text br { display: block; margin: 3px 0; }
+.answer-code {
+  background: #010409;
+  border: 1px solid #21262d;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12.5px;
+  color: #e6edf3;
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* TOOL CARD */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  text-decoration: none;
+  display: block;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.tool-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.tool-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+.tool-name { font-family: 'Clash Display', sans-serif; font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.tool-type { font-family: 'Fira Code', monospace; font-size: 10px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+.tool-desc { font-size: 12.5px; color: var(--ink2); line-height: 1.6; margin-bottom: 10px; }
+.tool-url { font-family: 'Fira Code', monospace; font-size: 10px; color: var(--d1); word-break: break-all; }
+.tool-badge {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-top: 8px;
+}
+.badge-free { background: rgba(16,185,129,0.1); color: var(--d2); border: 1px solid var(--d2b); }
+.badge-signup { background: rgba(59,130,246,0.1); color: var(--d1); border: 1px solid var(--d1b); }
+.badge-cloud { background: rgba(245,158,11,0.1); color: var(--d3); border: 1px solid var(--d3b); }
+
+/* BADGE INLINE */
+.badge {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+.badge-sql { background: rgba(96,165,250,0.1); color: var(--sql); border: 1px solid rgba(96,165,250,0.25); }
+.badge-nosql { background: rgba(52,211,153,0.1); color: var(--nosql); border: 1px solid rgba(52,211,153,0.25); }
+.badge-pk { background: rgba(245,158,11,0.1); color: var(--d3); border: 1px solid var(--d3b); }
+.badge-fk { background: rgba(16,185,129,0.1); color: var(--d2); border: 1px solid var(--d2b); }
+
+/* INLINE CODE */
+code { font-family: 'Fira Code', monospace; font-size: 12px; background: var(--surface2); padding: 2px 6px; border-radius: 4px; color: var(--d3); }
+
+/* RULE */
+.rule { border: none; border-top: 1px solid var(--border); margin: 56px 0 0; }
+
+/* UL */
+ul.prose { padding-left: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; list-style: none; }
+ul.prose li { color: var(--ink2); font-size: 14px; line-height: 1.7; display: flex; gap: 10px; align-items: flex-start; }
+ul.prose li::before { content: '—'; color: var(--ink3); flex-shrink: 0; margin-top: 1px; }
+ul.prose li strong { color: var(--ink); }
+
+/* PRACTICAL BANNER */
+.practical-banner {
+  background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(16,185,129,0.08));
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.pb-icon { font-size: 24px; flex-shrink: 0; }
+.pb-title { font-family: 'Clash Display', sans-serif; font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.pb-text { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+@media (max-width: 768px) {
+  .sidenav { display: none; }
+  .main { margin-left: 0; }
+  .hero, .content { padding-left: 24px; padding-right: 24px; }
+  .compare-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDENAV -->
+<nav class="sidenav">
+  <div class="sidenav-logo">
+    <div class="sidenav-logo-title">Database Fundamentals</div>
+    <div class="sidenav-logo-sub">// teacher's guide · 4 days</div>
+  </div>
+  <div class="nav-section">Overview</div>
+  <a class="nav-item" href="#overview">Curriculum Map</a>
+  <a class="nav-item" href="#tools">Tools & Setup</a>
+
+  <div class="nav-section">Day 1</div>
+  <a class="nav-item day d1" href="#day1">What a Database Is</a>
+  <a class="nav-item d1" href="#d1-concept">Core Concept</a>
+  <a class="nav-item d1" href="#d1-practical">Practical Session</a>
+  <a class="nav-item d1" href="#d1-assignment">Assignment</a>
+  <a class="nav-item d1" href="#d1-answers">Answer Key</a>
+
+  <div class="nav-section">Day 2</div>
+  <a class="nav-item day d2" href="#day2">SQL vs NoSQL</a>
+  <a class="nav-item d2" href="#d2-sql">SQL Deep Dive</a>
+  <a class="nav-item d2" href="#d2-nosql">NoSQL Deep Dive</a>
+  <a class="nav-item d2" href="#d2-practical">Practical Session</a>
+  <a class="nav-item d2" href="#d2-assignment">Assignment</a>
+  <a class="nav-item d2" href="#d2-answers">Answer Key</a>
+
+  <div class="nav-section">Day 3</div>
+  <a class="nav-item day d3" href="#day3">Tables, Rows & Keys</a>
+  <a class="nav-item d3" href="#d3-structure">Table Structure</a>
+  <a class="nav-item d3" href="#d3-keys">Primary & Foreign Keys</a>
+  <a class="nav-item d3" href="#d3-practical">Practical Session</a>
+  <a class="nav-item d3" href="#d3-assignment">Assignment</a>
+  <a class="nav-item d3" href="#d3-answers">Answer Key</a>
+
+  <div class="nav-section">Day 4</div>
+  <a class="nav-item day d4" href="#day4">Connection Strings & Architecture</a>
+  <a class="nav-item d4" href="#d4-connstr">Connection Strings</a>
+  <a class="nav-item d4" href="#d4-separate">Why DBs Live Separately</a>
+  <a class="nav-item d4" href="#d4-practical">Practical Session</a>
+  <a class="nav-item d4" href="#d4-assignment">Capstone Assignment</a>
+  <a class="nav-item d4" href="#d4-answers">Answer Key</a>
+</nav>
+
+<div class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Complete Teacher's Reference · 4-Day Beginner Program</p>
+  <h1 class="hero-title">
+    <span class="accent-blue">Database</span> Fundamentals<br>
+    <span class="accent-green">—</span> From Zero to Real Queries
+  </h1>
+  <p class="hero-sub">A comprehensive lesson guide covering databases, SQL vs NoSQL, table structure, primary keys, connection strings, and why databases run separately — with real-world examples, practical tool sessions, assignments, and full answer keys.</p>
+  <div class="hero-stats">
+    <div class="hero-stat s1"><div class="hero-stat-num">4</div><div class="hero-stat-label">Days</div></div>
+    <div class="hero-stat s2"><div class="hero-stat-num">5</div><div class="hero-stat-label">Core Topics</div></div>
+    <div class="hero-stat s3"><div class="hero-stat-num">6+</div><div class="hero-stat-label">Practical Tools</div></div>
+    <div class="hero-stat s4"><div class="hero-stat-num">0</div><div class="hero-stat-label">Paid Required</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- OVERVIEW -->
+<div id="overview" class="day-section">
+  <div class="sec-heading">📋 Curriculum Map</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Day</th><th>Topics</th><th>Practical Tool</th><th>Student Goal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Day 1</strong></td><td>What a Database Is · Organised Persistent Storage</td><td>DB Browser for SQLite / SQLiteOnline.com</td><td>Understand what a DB is and why it exists vs a spreadsheet</td></tr>
+        <tr><td><strong>Day 2</strong></td><td>SQL vs NoSQL · MySQL · PostgreSQL · MongoDB</td><td>SQLiteOnline.com + MongoDB Playground</td><td>Identify SQL vs NoSQL and explain when to use each</td></tr>
+        <tr><td><strong>Day 3</strong></td><td>Tables, Rows, Columns · Primary Keys · Foreign Keys · Relationships</td><td>SQLiteOnline.com live queries</td><td>Design a table, write basic SELECT queries, explain key relationships</td></tr>
+        <tr><td><strong>Day 4</strong></td><td>Connection Strings · Why DBs Live Separately · Architecture</td><td>Railway.app / Neon.tech (free cloud DB)</td><td>Read/write a connection string, explain 3-tier architecture</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="tools" class="sec-heading" style="margin-top:44px;">🛠️ Tools & Accounts Needed</div>
+  <div class="tool-grid">
+    <a class="tool-card" href="https://sqliteonline.com" target="_blank">
+      <span class="tool-icon">🗄️</span>
+      <div class="tool-name">SQLiteOnline.com</div>
+      <div class="tool-type">SQL Playground</div>
+      <div class="tool-desc">Run SQL queries in the browser. Zero installation. Perfect for Days 1–3. No account needed.</div>
+      <div class="tool-url">sqliteonline.com</div>
+      <span class="tool-badge badge-free">100% Free · No Login</span>
+    </a>
+    <a class="tool-card" href="https://www.mongodb.com/products/tools/compass" target="_blank">
+      <span class="tool-icon">🍃</span>
+      <div class="tool-name">MongoDB Compass</div>
+      <div class="tool-type">NoSQL GUI Tool</div>
+      <div class="tool-desc">Free visual tool to explore MongoDB databases. Download and install. Free account needed.</div>
+      <div class="tool-url">mongodb.com/products/tools/compass</div>
+      <span class="tool-badge badge-signup">Free · Account Required</span>
+    </a>
+    <a class="tool-card" href="https://mongoplayground.net" target="_blank">
+      <span class="tool-icon">🎮</span>
+      <div class="tool-name">MongoDB Playground</div>
+      <div class="tool-type">NoSQL Online Tool</div>
+      <div class="tool-desc">Run MongoDB queries in the browser instantly. No download, no login. Great for Day 2.</div>
+      <div class="tool-url">mongoplayground.net</div>
+      <span class="tool-badge badge-free">100% Free · No Login</span>
+    </a>
+    <a class="tool-card" href="https://neon.tech" target="_blank">
+      <span class="tool-icon">⚡</span>
+      <div class="tool-name">Neon.tech</div>
+      <div class="tool-type">Free Cloud PostgreSQL</div>
+      <div class="tool-desc">Free PostgreSQL database in the cloud. Perfect for Day 4 connection string exercise. Free tier is generous.</div>
+      <div class="tool-url">neon.tech</div>
+      <span class="tool-badge badge-cloud">Free Tier · GitHub Login</span>
+    </a>
+    <a class="tool-card" href="https://dbdiagram.io" target="_blank">
+      <span class="tool-icon">📐</span>
+      <div class="tool-name">dbdiagram.io</div>
+      <div class="tool-type">Database Diagram Tool</div>
+      <div class="tool-desc">Draw database schemas visually. Great for Day 3 — shows tables and relationships as diagrams.</div>
+      <div class="tool-url">dbdiagram.io</div>
+      <span class="tool-badge badge-free">Free · No Login Needed</span>
+    </a>
+    <a class="tool-card" href="https://tableplus.com" target="_blank">
+      <span class="tool-icon">🖥️</span>
+      <div class="tool-name">TablePlus</div>
+      <div class="tool-type">DB GUI Client</div>
+      <div class="tool-desc">Beautiful desktop app for connecting to any database. Free tier allows 2 open tabs. Good for Day 4.</div>
+      <div class="tool-url">tableplus.com</div>
+      <span class="tool-badge badge-signup">Free Tier · Download</span>
+    </a>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- DAY 1 -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="day1" class="day-section day-1">
+  <div class="day-header">
+    <span class="day-chip">Day 01</span>
+    <span class="day-track">// foundation</span>
+  </div>
+  <h2 class="day-title">What a Database Is</h2>
+  <p class="day-tagline">Before writing a single query, the student must understand <em>why databases exist</em> — why a spreadsheet isn't enough, what "persistent" and "organised" actually mean, and where a database fits inside the apps they use every day.</p>
+
+  <div id="d1-concept" class="sec-heading">💡 Core Concept — Organised, Persistent Storage</div>
+
+  <p><strong>A database is a program that stores data in a structured, organised way — and keeps it safe even when everything else is turned off.</strong></p>
+  <p>Two words matter most: <em>organised</em> and <em>persistent</em>. Let's break both down with real comparisons.</p>
+
+  <div class="analogy">
+    <div class="analogy-label">📁 Analogy — The Difference Between a Pile and a Filing Cabinet</div>
+    <p>Imagine you run a small shop. You could throw all your receipts in a cardboard box (disorganised storage). Or you could use a filing cabinet with labelled drawers: "January," "February," "Customers," "Suppliers." The filing cabinet is the database. You can find any receipt in seconds because everything has a specific, agreed-upon place.</p>
+  </div>
+
+  <div class="sub-heading">What does "Persistent" mean?</div>
+  <p>Persistent means the data survives after the program turns off. When you build a website and store data in a variable in your code (<code>let users = []</code>), that data <strong>disappears the moment the server restarts</strong>. A database writes to disk — the data lives there permanently until you explicitly delete it.</p>
+
+  <div class="real-world">
+    <div class="rw-header">
+      <div class="rw-dot" style="background:#ef4444"></div>
+      <div class="rw-dot" style="background:#f59e0b"></div>
+      <div class="rw-dot" style="background:#10b981"></div>
+      <span class="rw-title-text" style="margin-left:6px;">real world scenario — Nigerian bank</span>
+    </div>
+    <div class="rw-body">
+      <div class="rw-scenario">GTBank processes 2 million transactions a day. Where does all that data live?</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#3b82f6">→</span>Every time you transfer money on GTBank's app, your transaction is saved to a database — not a spreadsheet, not a text file — a database running on servers in their data centre.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#3b82f6">→</span>The database is running 24 hours a day, 365 days a year. When you check your balance at 2am, the app asks the database "what is the balance for account number 0012345678?" and the database answers in milliseconds.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#3b82f6">→</span>If GTBank stored data in Excel files, finding your account among 30 million accounts would take minutes. The database finds it in under 10 milliseconds using something called an <strong>index</strong>.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#3b82f6">→</span>Other apps that use databases the same way: <strong>Jumia</strong> (product catalogue + orders), <strong>Bolt</strong> (drivers + trip history), <strong>IROKO TV</strong> (user subscriptions + watch history).</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">Database vs Spreadsheet — What's the Real Difference?</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Spreadsheet (Excel/Google Sheets)</th><th>Database (MySQL/PostgreSQL)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Concurrent Users</strong></td><td>1–2 people, conflicts happen</td><td>Thousands simultaneously, no conflict</td></tr>
+        <tr><td><strong>Data Integrity</strong></td><td>Anyone can type anything in any cell</td><td>Rules enforced — wrong data type is rejected</td></tr>
+        <tr><td><strong>Speed on Large Data</strong></td><td>Slows down past ~100,000 rows</td><td>Handles billions of rows with indexes</td></tr>
+        <tr><td><strong>Relationships</strong></td><td>Manual VLOOKUP — error-prone</td><td>Built-in foreign keys — automatic</td></tr>
+        <tr><td><strong>Access Control</strong></td><td>File-level sharing only</td><td>Row-level, column-level permissions</td></tr>
+        <tr><td><strong>Programmatic Access</strong></td><td>Difficult — not designed for apps</td><td>Built exactly for apps to query</td></tr>
+        <tr><td><strong>Transactions</strong></td><td>No concept — partial changes possible</td><td>All-or-nothing: money transfers are safe</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-heading">The 3 Things Every Database Does</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Store Data (Write)</div>
+        <p class="step-desc">When a new user registers on an app, the app tells the database: "Save this person's name, email, and password." The database writes this to disk permanently. This is called an <strong>INSERT</strong> in SQL.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Retrieve Data (Read)</div>
+        <p class="step-desc">When you log in, the app asks: "Is there a user with this email and password?" The database searches and returns the result. This is called a <strong>SELECT</strong> in SQL. It's the most common operation by far.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Update and Delete Data</div>
+        <p class="step-desc">When you change your profile picture, the database updates your record. When you delete your account, the database removes it. These are <strong>UPDATE</strong> and <strong>DELETE</strong> — completing the four CRUD operations.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="d1-practical" class="sec-heading">⚙️ Day 1 Practical Session — Your First Database</div>
+
+  <div class="practical-banner">
+    <span class="pb-icon">🧪</span>
+    <div>
+      <div class="pb-title">Tool: SQLiteOnline.com — No installation, runs in your browser</div>
+      <div class="pb-text">Open <strong>https://sqliteonline.com</strong> in Chrome. You'll see a panel on the left (file explorer), a query area in the middle, and results at the bottom. This is a full SQL database running inside your browser tab.</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">Practical Exercise 1A — Create Your First Table and Add Data</div>
+  <p>Walk the student through typing each command, clicking Run, and reading the result. Do not copy-paste — typing builds muscle memory.</p>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="code-label">Step 1 — Create a table to store students</span>
+      <span class="code-lang lang-sql">SQL</span>
+    </div>
+    <div class="code-body"><pre><span class="cm">-- This creates a new "box" called "students" with defined columns</span>
+<span class="kw">CREATE TABLE</span> <span class="tbl">students</span> (
+    id      <span class="type">INTEGER</span> <span class="kw2">PRIMARY KEY</span> <span class="kw2">AUTOINCREMENT</span>,
+    name    <span class="type">TEXT</span>    <span class="kw2">NOT NULL</span>,
+    age     <span class="type">INTEGER</span>,
+    city    <span class="type">TEXT</span>,
+    score   <span class="type">REAL</span>
+);</pre></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="code-label">Step 2 — Add 4 students (INSERT rows)</span>
+      <span class="code-lang lang-sql">SQL</span>
+    </div>
+    <div class="code-body"><pre><span class="kw">INSERT INTO</span> <span class="tbl">students</span> (<span class="col">name</span>, <span class="col">age</span>, <span class="col">city</span>, <span class="col">score</span>) <span class="kw">VALUES</span>
+    (<span class="str">'Emeka Johnson'</span>,   <span class="num">17</span>, <span class="str">'Lagos'</span>,   <span class="num">88.5</span>),
+    (<span class="str">'Amina Bello'</span>,     <span class="num">16</span>, <span class="str">'Kano'</span>,    <span class="num">92.0</span>),
+    (<span class="str">'Chidi Okafor'</span>,    <span class="num">18</span>, <span class="str">'Enugu'</span>,   <span class="num">75.0</span>),
+    (<span class="str">'Fatima Aliyu'</span>,    <span class="num">17</span>, <span class="str">'Abuja'</span>,   <span class="num">95.5</span>);</pre></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="code-label">Step 3 — Read all students (SELECT)</span>
+      <span class="code-lang lang-sql">SQL</span>
+    </div>
+    <div class="code-body"><pre><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">students</span>;
+<span class="cm">-- The * means "all columns"</span>
+<span class="cm">-- Result: you'll see a table with all 4 students</span></pre></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="code-label">Step 4 — Filter data (WHERE clause)</span>
+      <span class="code-lang lang-sql">SQL</span>
+    </div>
+    <div class="code-body"><pre><span class="cm">-- Get only students from Lagos</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">students</span> <span class="kw">WHERE</span> <span class="col">city</span> <span class="op">=</span> <span class="str">'Lagos'</span>;
+
+<span class="cm">-- Get students with score above 90</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">students</span> <span class="kw">WHERE</span> <span class="col">score</span> <span class="op">></span> <span class="num">90</span>;
+
+<span class="cm">-- Get only the name and score columns, ordered by score</span>
+<span class="kw">SELECT</span> <span class="col">name</span>, <span class="col">score</span> <span class="kw">FROM</span> <span class="tbl">students</span> <span class="kw">ORDER BY</span> <span class="col">score</span> <span class="kw2">DESC</span>;</pre></div>
+  </div>
+
+  <div class="info-box tip">
+    <span class="info-icon">💡</span>
+    <div class="info-content">
+      <div class="info-title">Teaching Checkpoint</div>
+      <div class="info-text">After Step 4, ask the student: "What would you change to find all students aged 17?" (Answer: <code>WHERE age = 17</code>). Let them type it themselves and see the result. This moment of discovery is powerful.</div>
+    </div>
+  </div>
+
+  <!-- DAY 1 ASSIGNMENT -->
+  <div id="d1-assignment">
+  <div class="assignment-box">
+    <div class="assignment-label">📝 Day 1 Assignment</div>
+    <div class="assignment-title">Databases in the Real World + Your First Queries</div>
+    <ul class="q-list">
+      <li class="q-item">
+        <div class="q-num">Question 1</div>
+        <div class="q-text">Name 5 apps or services you use (in Nigeria or globally) and describe what data they likely store in a database. For each: name the app, list at least 3 types of data it stores, and explain what would happen if that database was deleted permanently.</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Question 2</div>
+        <div class="q-text">List 4 specific reasons why a serious business should not use Microsoft Excel as its primary data store. Use examples from your Question 1 apps to make the argument concrete.</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Question 3 — Practical</div>
+        <div class="q-text">Open SQLiteOnline.com. Create a table called <code>products</code> with columns: id, name, price, category, in_stock (yes/no). Insert at least 5 products. Then write 3 SELECT queries: (a) all products, (b) only products in a specific category, (c) products ordered by price from lowest to highest. Screenshot your queries and results.</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Bonus Question</div>
+        <div class="q-text">What does CRUD stand for? Map each letter to the SQL command that performs that action. Give a real-world example of each from an e-commerce site like Jumia.</div>
+      </li>
+    </ul>
+  </div>
+  </div>
+
+  <!-- DAY 1 ANSWERS -->
+  <div id="d1-answers" class="answer-key">
+    <div class="ak-label">🔑 Teacher's Answer Key — Day 1</div>
+    <div class="ak-title">Model Answers for Evaluation</div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q1 — Apps and Their Databases (Accept any 5 reasonable apps)</div>
+      <div class="answer-text">
+        <strong>Model answers:</strong><br>
+        • <strong>WhatsApp:</strong> Stores messages, contacts, media links, read receipts, group memberships. If deleted: all message history gone, can't restore chats, contact mappings lost.<br>
+        • <strong>Paystack:</strong> Stores transactions, merchant accounts, payment methods, settlement records. If deleted: financial records gone, merchants can't track revenue, refunds impossible.<br>
+        • <strong>Jumia:</strong> Stores products, orders, customer profiles, reviews, delivery addresses. If deleted: entire store disappears, no order history, logistics broken.<br>
+        • <strong>MTN Nigeria:</strong> Stores airtime credit, call records, subscriber info, network data. If deleted: no way to know who has what balance — complete chaos.<br>
+        • <strong>WAEC:</strong> Stores student exam results, registration data, school codes. If deleted: years of academic records gone permanently.<br><br>
+        <strong>Award full marks if:</strong> student names real apps, lists specific data types (not generic "user data"), and gives a convincing consequence of deletion.
+      </div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q2 — 4 Reasons Excel Fails for Serious Business</div>
+      <div class="answer-text">
+        <strong>Award marks for any 4 of these (with concrete examples):</strong><br>
+        1. <strong>No concurrent access:</strong> If 1,000 people try to book a Jumia order at the same time, Excel would corrupt the file. A database handles thousands simultaneously.<br>
+        2. <strong>No data validation:</strong> In Excel, someone could type "banana" in a price column. A database rejects wrong data types automatically.<br>
+        3. <strong>Performance:</strong> Jumia has millions of products. An Excel file with 1 million rows would crash on most laptops. A database with an index finds any product in milliseconds.<br>
+        4. <strong>No transactions:</strong> If your Paystack payment Excel formula crashes halfway through, you might be charged without the payment registering. Database transactions are all-or-nothing — safe.<br>
+        5. <strong>No access control:</strong> Excel sharing means anyone with the file sees everything. Databases give granular permissions — read-only, write-only, per column.
+      </div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q3 — Practical: Products Table (Evaluate screenshots)</div>
+      <div class="answer-text"><strong>Model solution:</strong></div>
+      <div class="answer-code"><span class="kw">CREATE TABLE</span> <span class="tbl">products</span> (
+    id        <span class="type">INTEGER</span> <span class="kw2">PRIMARY KEY</span> <span class="kw2">AUTOINCREMENT</span>,
+    name      <span class="type">TEXT</span> <span class="kw2">NOT NULL</span>,
+    price     <span class="type">REAL</span>,
+    category  <span class="type">TEXT</span>,
+    in_stock  <span class="type">TEXT</span>
+);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">products</span> (<span class="col">name</span>, <span class="col">price</span>, <span class="col">category</span>, <span class="col">in_stock</span>) <span class="kw">VALUES</span>
+    (<span class="str">'Samsung Galaxy A55'</span>, <span class="num">350000</span>, <span class="str">'Phones'</span>,      <span class="str">'yes'</span>),
+    (<span class="str">'Tecno Spark 20'</span>,     <span class="num">120000</span>, <span class="str">'Phones'</span>,      <span class="str">'yes'</span>),
+    (<span class="str">'HP Laptop 15'</span>,       <span class="num">580000</span>, <span class="str">'Laptops'</span>,     <span class="str">'no'</span>),
+    (<span class="str">'Bluetooth Speaker'</span>,  <span class="num">25000</span>,  <span class="str">'Accessories'</span>, <span class="str">'yes'</span>),
+    (<span class="str">'USB-C Cable 2m'</span>,     <span class="num">3500</span>,   <span class="str">'Accessories'</span>, <span class="str">'yes'</span>);
+
+<span class="cm">-- (a) All products</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">products</span>;
+
+<span class="cm">-- (b) Only Phones</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">products</span> <span class="kw">WHERE</span> <span class="col">category</span> <span class="op">=</span> <span class="str">'Phones'</span>;
+
+<span class="cm">-- (c) Ordered by price low to high</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">products</span> <span class="kw">ORDER BY</span> <span class="col">price</span> <span class="kw2">ASC</span>;</div>
+      <div class="answer-text" style="margin-top:10px;"><strong>Evaluate screenshot for:</strong> table exists, 5+ rows inserted, all 3 SELECT queries return expected results, no SQL errors shown.</div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Bonus — CRUD Mapped to SQL + Jumia Examples</div>
+      <div class="answer-text">
+        <strong>C — Create → INSERT:</strong> Customer places a new order on Jumia → INSERT INTO orders (...)<br>
+        <strong>R — Read → SELECT:</strong> Customer checks their order history → SELECT * FROM orders WHERE customer_id = 42<br>
+        <strong>U — Update → UPDATE:</strong> Delivery status changes from "processing" to "shipped" → UPDATE orders SET status = 'shipped' WHERE id = 101<br>
+        <strong>D — Delete → DELETE:</strong> Customer cancels an order → DELETE FROM orders WHERE id = 101
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- DAY 2 -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="day2" class="day-section day-2">
+  <div class="day-header">
+    <span class="day-chip">Day 02</span>
+    <span class="day-track">// comparison layer</span>
+  </div>
+  <h2 class="day-title">SQL vs NoSQL</h2>
+  <p class="day-tagline">Not all databases are the same. SQL databases are structured and relational — perfect for organised, consistent data. NoSQL databases are flexible and document-based — perfect for data that varies in shape. Knowing which to use (and why) is a critical skill.</p>
+
+  <div id="d2-sql" class="sec-heading">🔵 SQL — Structured, Relational Databases</div>
+
+  <p><strong>SQL (Structured Query Language)</strong> is both the language used to talk to relational databases AND the category of database that uses it. SQL databases organise data into <em>tables</em> — rows and columns — like a very powerful, programmable spreadsheet.</p>
+  <p>The key word is <strong>relational</strong> — data in one table can link to data in another. A customers table links to an orders table. An orders table links to a products table. This creates a web of connected, consistent data.</p>
+
+  <div class="sub-heading">The Most Important SQL Databases</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Database</th><th>Who Uses It</th><th>Key Feature</th><th>Free to Use?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MySQL</strong></td><td>Facebook (early), WordPress, most web hosting</td><td>Most widely deployed in the world. Very fast reads.</td><td>✅ Yes (open source)</td></tr>
+        <tr><td><strong>PostgreSQL</strong></td><td>Instagram, Shopify, Uber, most modern startups</td><td>Most feature-rich. Supports JSON, arrays, full-text search.</td><td>✅ Yes (open source)</td></tr>
+        <tr><td><strong>SQLite</strong></td><td>Mobile apps, browsers, embedded devices</td><td>The entire database is a single file. No server needed.</td><td>✅ Yes (public domain)</td></tr>
+        <tr><td><strong>Microsoft SQL Server</strong></td><td>Banks, enterprise companies, government</td><td>Deep Windows integration. Very mature.</td><td>⚠️ Paid (free developer edition)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="real-world">
+    <div class="rw-header">
+      <div class="rw-dot" style="background:#60a5fa"></div>
+      <div class="rw-dot" style="background:#60a5fa; opacity:0.5"></div>
+      <div class="rw-dot" style="background:#60a5fa; opacity:0.2"></div>
+      <span class="rw-title-text" style="margin-left:6px;">real world — instagram uses postgresql</span>
+    </div>
+    <div class="rw-body">
+      <div class="rw-scenario">How Instagram stores 100 million photos a day with PostgreSQL</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#60a5fa">→</span>Every photo you post creates a row in the <strong>photos</strong> table — with your user ID, a link to where the image file is stored, a caption, timestamp, and location.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#60a5fa">→</span>Every like creates a row in the <strong>likes</strong> table — linking your user ID to the photo ID. When you see "2.4M likes," that's the database counting rows in the likes table for that photo.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#60a5fa">→</span>PostgreSQL enforces: you can't "like" a photo from a user that doesn't exist. Referential integrity keeps the data consistent automatically.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#60a5fa">→</span>Why SQL for Instagram? Because likes, followers, comments all have clear, consistent structures. Perfect fit for relational tables.</div>
+    </div>
+  </div>
+
+  <div id="d2-nosql" class="sec-heading">🟢 NoSQL — Flexible, Document-Based Databases</div>
+
+  <p><strong>NoSQL</strong> means "Not Only SQL" — a category of databases that don't use tables. Instead, most store <em>documents</em> (JSON-like objects) where each document can have different fields. There's no rigid schema — the shape of data can vary per record.</p>
+
+  <div class="analogy">
+    <div class="analogy-label">📝 Analogy — Notebook vs Filing Cabinet</div>
+    <p>A SQL database is a filing cabinet — every folder has the same labelled sections. A NoSQL database is a notebook — each page can look completely different. Page 1 might have a drawing, page 2 a list, page 3 a paragraph. Flexible, but harder to organise at scale.</p>
+  </div>
+
+  <div class="sub-heading">The Most Important NoSQL Databases</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Database</th><th>Type</th><th>Who Uses It</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MongoDB</strong></td><td>Document store</td><td>eBay, Forbes, Adobe</td><td>Flexible product catalogues, content management, logs</td></tr>
+        <tr><td><strong>Redis</strong></td><td>Key-value store (in-memory)</td><td>Twitter, GitHub, Stack Overflow</td><td>Caching, sessions, real-time leaderboards</td></tr>
+        <tr><td><strong>DynamoDB</strong></td><td>Document + key-value (AWS)</td><td>Amazon, Netflix, Lyft</td><td>Massive scale, serverless apps, high-traffic APIs</td></tr>
+        <tr><td><strong>Firebase Firestore</strong></td><td>Document store (Google)</td><td>Many mobile apps</td><td>Real-time sync, mobile-first apps, beginner-friendly</td></tr>
+        <tr><td><strong>Cassandra</strong></td><td>Wide-column store</td><td>Netflix, Apple, Discord</td><td>Write-heavy workloads, time-series data at massive scale</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="real-world">
+    <div class="rw-header">
+      <div class="rw-dot" style="background:#34d399"></div>
+      <div class="rw-dot" style="background:#34d399; opacity:0.5"></div>
+      <div class="rw-dot" style="background:#34d399; opacity:0.2"></div>
+      <span class="rw-title-text" style="margin-left:6px;">real world — jumia product catalogue with mongodb</span>
+    </div>
+    <div class="rw-body">
+      <div class="rw-scenario">Why a product catalogue needs flexible NoSQL storage</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#34d399">→</span>A <strong>phone</strong> needs fields: brand, RAM, storage, camera_megapixels, battery_mah, network_type. A <strong>shirt</strong> needs: size, color, material, sleeve_length. A <strong>food item</strong> needs: expiry_date, nutritional_info, weight_kg.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#34d399">→</span>In a SQL table, you'd need a column for every possible attribute across ALL products — most cells would be empty (NULL). Ugly and wasteful.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#34d399">→</span>With MongoDB, each product is a document with exactly the fields it needs. The phone document has RAM. The shirt document has sleeve_length. Neither has the other's fields. Clean and efficient.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#34d399">→</span>This is called a <strong>schema-less</strong> or <strong>flexible schema</strong> approach — the database doesn't force all documents to look alike.</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">SQL vs NoSQL — Direct Comparison</div>
+  <div class="compare-grid">
+    <div class="compare-card sql">
+      <div class="compare-card-header">
+        <div>
+          <div class="compare-card-title">SQL</div>
+          <div class="compare-card-sub">MySQL · PostgreSQL · SQLite</div>
+        </div>
+      </div>
+      <div class="compare-card-body">
+        <div class="compare-item"><div class="ci-dot"></div>Data lives in tables with fixed columns</div>
+        <div class="compare-item"><div class="ci-dot"></div>Schema defined upfront — strict structure</div>
+        <div class="compare-item"><div class="ci-dot"></div>Tables relate to each other (foreign keys)</div>
+        <div class="compare-item"><div class="ci-dot"></div>ACID transactions — data is always consistent</div>
+        <div class="compare-item"><div class="ci-dot"></div>Best for: banking, orders, user accounts, inventory</div>
+        <div class="compare-item"><div class="ci-dot"></div>Scales vertically (bigger server)</div>
+        <div class="compare-item"><div class="ci-dot"></div>Query language: SQL (standardised across all)</div>
+      </div>
+    </div>
+    <div class="compare-card nosql">
+      <div class="compare-card-header">
+        <div>
+          <div class="compare-card-title">NoSQL</div>
+          <div class="compare-card-sub">MongoDB · DynamoDB · Redis</div>
+        </div>
+      </div>
+      <div class="compare-card-body">
+        <div class="compare-item"><div class="ci-dot"></div>Data lives in documents (JSON-like objects)</div>
+        <div class="compare-item"><div class="ci-dot"></div>Schema flexible — each document can differ</div>
+        <div class="compare-item"><div class="ci-dot"></div>Documents are self-contained (embedded data)</div>
+        <div class="compare-item"><div class="ci-dot"></div>Eventually consistent — optimised for speed</div>
+        <div class="compare-item"><div class="ci-dot"></div>Best for: product catalogues, logs, real-time, mobile</div>
+        <div class="compare-item"><div class="ci-dot"></div>Scales horizontally (more servers)</div>
+        <div class="compare-item"><div class="ci-dot"></div>Query language: varies per database</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-heading">Same Data — Two Formats</div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="code-label">SQL Way — User in a relational table</span>
+      <span class="code-lang lang-sql">SQL (PostgreSQL)</span>
+    </div>
+    <div class="code-body"><pre><span class="cm">-- Two separate tables. Address is in its own table.</span>
+<span class="cm">-- They link via user_id (foreign key)</span>
+
+<span class="kw">SELECT</span> <span class="col">u.name</span>, <span class="col">u.email</span>, <span class="col">a.city</span>, <span class="col">a.country</span>
+<span class="kw">FROM</span>   <span class="tbl">users</span> u
+<span class="kw">JOIN</span>   <span class="tbl">addresses</span> a <span class="kw">ON</span> <span class="col">a.user_id</span> <span class="op">=</span> <span class="col">u.id</span>
+<span class="kw">WHERE</span>  <span class="col">u.id</span> <span class="op">=</span> <span class="num">5</span>;</pre></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header">
+      <span class="code-label">NoSQL Way — Same user as a MongoDB document</span>
+      <span class="code-lang lang-nosql">MongoDB (JSON)</span>
+    </div>
+    <div class="code-body"><pre><span class="cm">// One document contains everything — no JOIN needed</span>
+{
+  <span class="jk">"_id"</span>: <span class="jv">"user_005"</span>,
+  <span class="jk">"name"</span>: <span class="jv">"Emeka Johnson"</span>,
+  <span class="jk">"email"</span>: <span class="jv">"emeka@example.com"</span>,
+  <span class="jk">"address"</span>: {
+    <span class="jk">"city"</span>: <span class="jv">"Lagos"</span>,
+    <span class="jk">"country"</span>: <span class="jv">"Nigeria"</span>
+  },
+  <span class="jk">"hobbies"</span>: [<span class="jv">"football"</span>, <span class="jv">"coding"</span>],
+  <span class="jk">"isPremium"</span>: <span class="jb">false</span>
+}</pre></div>
+  </div>
+
+  <div id="d2-practical" class="sec-heading">⚙️ Day 2 Practical Session — SQL and NoSQL Side by Side</div>
+
+  <div class="practical-banner">
+    <span class="pb-icon">🧪</span>
+    <div>
+      <div class="pb-title">Two tools today: SQLiteOnline.com (SQL) + mongoplayground.net (NoSQL)</div>
+      <div class="pb-text">Run these exercises in parallel — same data, different database type. The comparison makes the differences real and concrete.</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">Exercise 2A — SQL: Create a products table and query it</div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-label">SQLiteOnline.com</span><span class="code-lang lang-sql">SQL</span></div>
+    <div class="code-body"><pre><span class="kw">CREATE TABLE</span> <span class="tbl">products</span> (
+    id       <span class="type">INTEGER</span> <span class="kw2">PRIMARY KEY</span>,
+    name     <span class="type">TEXT</span>,
+    price    <span class="type">REAL</span>,
+    category <span class="type">TEXT</span>
+);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">products</span> <span class="kw">VALUES</span>
+    (<span class="num">1</span>, <span class="str">'Samsung Galaxy A55'</span>, <span class="num">350000</span>, <span class="str">'Phone'</span>),
+    (<span class="num">2</span>, <span class="str">'Agbalumo (African Star Apple)'</span>, <span class="num">500</span>, <span class="str">'Food'</span>),
+    (<span class="num">3</span>, <span class="str">'HP Laptop 15'</span>, <span class="num">580000</span>, <span class="str">'Laptop'</span>);
+
+<span class="cm">-- Can you add a "weight_kg" column to this table?</span>
+<span class="cm">-- Every row needs it — even the phone! That's the SQL constraint.</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">products</span> <span class="kw2">ADD COLUMN</span> <span class="col">weight_kg</span> <span class="type">REAL</span>;</pre></div>
+  </div>
+
+  <div class="sub-heading">Exercise 2B — NoSQL: Same products in MongoDB format</div>
+  <div class="code-block">
+    <div class="code-header"><span class="code-label">mongoplayground.net — paste in the left panel, click Run</span><span class="code-lang lang-nosql">MongoDB</span></div>
+    <div class="code-body"><pre><span class="cm">// Notice: phone has RAM, food has expiry — different shapes!</span>
+db.products.insertMany([
+  {
+    <span class="jk">name</span>: <span class="jv">"Samsung Galaxy A55"</span>,
+    <span class="jk">price</span>: <span class="jn">350000</span>,
+    <span class="jk">category</span>: <span class="jv">"Phone"</span>,
+    <span class="jk">ram_gb</span>: <span class="jn">8</span>,
+    <span class="jk">storage_gb</span>: <span class="jn">128</span>,
+    <span class="jk">color</span>: [<span class="jv">"black"</span>, <span class="jv">"blue"</span>, <span class="jv">"silver"</span>]
+  },
+  {
+    <span class="jk">name</span>: <span class="jv">"Agbalumo"</span>,
+    <span class="jk">price</span>: <span class="jn">500</span>,
+    <span class="jk">category</span>: <span class="jv">"Food"</span>,
+    <span class="jk">expiry_days</span>: <span class="jn">5</span>,
+    <span class="jk">weight_kg</span>: <span class="jn">0.5</span>
+  }
+]);
+
+<span class="cm">// Query: find all phones</span>
+db.products.find({ category: <span class="jv">"Phone"</span> })</pre></div>
+  </div>
+
+  <div class="info-box tip">
+    <span class="info-icon">💡</span>
+    <div class="info-content">
+      <div class="info-title">Key Teaching Moment</div>
+      <div class="info-text">Point out: in Exercise 2A, you had to add a weight_kg column to the entire table — even the phone gets it. In 2B, only the food document has weight_kg. The phone document doesn't even know that field exists. This is the flexibility difference.</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 ASSIGNMENT -->
+  <div id="d2-assignment">
+  <div class="assignment-box">
+    <div class="assignment-label">📝 Day 2 Assignment</div>
+    <div class="assignment-title">SQL vs NoSQL — Choose Your Database</div>
+    <ul class="q-list">
+      <li class="q-item">
+        <div class="q-num">Question 1</div>
+        <div class="q-text">For each scenario below, state whether you would use SQL or NoSQL, and give a specific reason why:<br>
+        (a) A hospital patient record system (patient history, diagnoses, prescriptions)<br>
+        (b) A social media app storing user posts (some have photos, some have videos, some have just text, some have polls)<br>
+        (c) A school's grade management system (students, courses, marks)<br>
+        (d) A real-time chat application storing millions of messages per hour<br>
+        (e) A banking app tracking debits and credits</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Question 2 — Practical</div>
+        <div class="q-text">On SQLiteOnline.com, create a <code>library</code> database with a table called <code>books</code>. The table must have: id, title, author, year_published, genre, available (yes/no). Insert 6 books (include at least 2 genres). Write SQL to: (a) show only available books, (b) show books published after 2010, (c) show only the title and author of all books sorted alphabetically by author.</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Question 3</div>
+        <div class="q-text">Write the same "book" record in both SQL table format (as column headers and one row of data) and NoSQL document format (as a JSON object). Add 2 extra fields to the NoSQL version that wouldn't make sense to add to a SQL books table — and explain why those fields break the SQL model.</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Bonus Question</div>
+        <div class="q-text">Go to mongoplayground.net. Create a collection called <code>students</code>. Insert 3 student documents where each student has different extra fields (one has a scholarship field, one has a sports_team field, one has a part_time_job field). Then write a query to find all students. Screenshot the result.</div>
+      </li>
+    </ul>
+  </div>
+  </div>
+
+  <!-- DAY 2 ANSWERS -->
+  <div id="d2-answers" class="answer-key">
+    <div class="ak-label">🔑 Teacher's Answer Key — Day 2</div>
+    <div class="ak-title">Model Answers for Evaluation</div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q1 — SQL vs NoSQL Decisions</div>
+      <div class="answer-text">
+        <strong>(a) Hospital records → SQL (PostgreSQL/MySQL)</strong><br>Patients, diagnoses, prescriptions all have consistent, defined structures. Relationships matter (patient → diagnosis → prescription). Data must be 100% consistent — wrong data in medical records is dangerous. ACID compliance required.<br><br>
+        <strong>(b) Social media posts → NoSQL (MongoDB)</strong><br>Posts vary dramatically in structure — a text post has no image field, a video post has duration, a poll has options array. Flexible schema is essential. Schema-less approach avoids massive NULL-filled tables.<br><br>
+        <strong>(c) School grade system → SQL</strong><br>Clear relationships: students take courses, courses have marks. All students need the same fields. Consistent structure with foreign keys (student_id → course_id → grade).<br><br>
+        <strong>(d) Real-time chat → NoSQL (MongoDB or Cassandra)</strong><br>Massive write volume (millions per hour). Messages can vary (text, image, reaction, sticker). Speed more important than strict consistency. Cassandra specifically designed for this write-heavy workload.<br><br>
+        <strong>(e) Banking → SQL</strong><br>ACID transactions are non-negotiable. A debit must always have a corresponding credit. If the system crashes mid-transaction, neither should happen. SQL's all-or-nothing guarantee is essential. Regulatory compliance often requires SQL.
+      </div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q2 — Library Database (evaluate screenshots)</div>
+      <div class="answer-code"><span class="kw">CREATE TABLE</span> <span class="tbl">books</span> (
+    id             <span class="type">INTEGER</span> <span class="kw2">PRIMARY KEY</span> <span class="kw2">AUTOINCREMENT</span>,
+    title          <span class="type">TEXT</span> <span class="kw2">NOT NULL</span>,
+    author         <span class="type">TEXT</span>,
+    year_published <span class="type">INTEGER</span>,
+    genre          <span class="type">TEXT</span>,
+    available      <span class="type">TEXT</span>
+);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">books</span> (<span class="col">title</span>, <span class="col">author</span>, <span class="col">year_published</span>, <span class="col">genre</span>, <span class="col">available</span>) <span class="kw">VALUES</span>
+    (<span class="str">'Things Fall Apart'</span>,        <span class="str">'Chinua Achebe'</span>,    <span class="num">1958</span>, <span class="str">'Fiction'</span>,  <span class="str">'yes'</span>),
+    (<span class="str">'Purple Hibiscus'</span>,           <span class="str">'Chimamanda Adichie'</span>,<span class="num">2003</span>, <span class="str">'Fiction'</span>,  <span class="str">'no'</span>),
+    (<span class="str">'Clean Code'</span>,                <span class="str">'Robert Martin'</span>,    <span class="num">2008</span>, <span class="str">'Tech'</span>,     <span class="str">'yes'</span>),
+    (<span class="str">'The Pragmatic Programmer'</span>,  <span class="str">'David Thomas'</span>,     <span class="num">2019</span>, <span class="str">'Tech'</span>,     <span class="str">'yes'</span>),
+    (<span class="str">'Half of a Yellow Sun'</span>,       <span class="str">'Chimamanda Adichie'</span>,<span class="num">2006</span>, <span class="str">'Fiction'</span>,  <span class="str">'yes'</span>),
+    (<span class="str">'Atomic Habits'</span>,              <span class="str">'James Clear'</span>,      <span class="num">2018</span>, <span class="str">'Self-Help'</span>,<span class="str">'no'</span>);
+
+<span class="cm">-- (a) Available books only</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">books</span> <span class="kw">WHERE</span> <span class="col">available</span> <span class="op">=</span> <span class="str">'yes'</span>;
+
+<span class="cm">-- (b) Books published after 2010</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">books</span> <span class="kw">WHERE</span> <span class="col">year_published</span> <span class="op">></span> <span class="num">2010</span>;
+
+<span class="cm">-- (c) Title + author sorted by author A-Z</span>
+<span class="kw">SELECT</span> <span class="col">title</span>, <span class="col">author</span> <span class="kw">FROM</span> <span class="tbl">books</span> <span class="kw">ORDER BY</span> <span class="col">author</span> <span class="kw2">ASC</span>;</div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q3 — Same Book in SQL vs NoSQL</div>
+      <div class="answer-text"><strong>SQL row:</strong> id=1 | title="Things Fall Apart" | author="Chinua Achebe" | year=1958 | genre="Fiction" | available="yes"<br><br><strong>NoSQL document (with 2 extra fields):</strong></div>
+      <div class="answer-code">{
+  "_id": "book_001",
+  "title": "Things Fall Apart",
+  "author": "Chinua Achebe",
+  "year": 1958,
+  "genre": "Fiction",
+  "available": true,
+  "translations": ["English", "Igbo", "French", "German", "Spanish"],
+  "reader_reviews": [
+    { "user": "Emeka", "rating": 5, "comment": "A masterpiece" },
+    { "user": "Amina", "rating": 4, "comment": "Changed my perspective" }
+  ]
+}</div>
+      <div class="answer-text" style="margin-top:10px;"><strong>Why these break SQL:</strong> "translations" is an array of strings — SQL can't store arrays in a single cell. "reader_reviews" is a nested array of objects — SQL would need a completely separate reviews table with a foreign key. For NoSQL, both live inside the same document naturally. Adding these to a SQL books table would require restructuring the entire schema and adding 1–2 new tables.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- DAY 3 -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="day3" class="day-section day-3">
+  <div class="day-header">
+    <span class="day-chip">Day 03</span>
+    <span class="day-track">// structure layer</span>
+  </div>
+  <h2 class="day-title">Tables, Rows, Columns & Keys</h2>
+  <p class="day-tagline">Today we go deep on the anatomy of a SQL database — rows, columns, data types, primary keys, foreign keys, and relationships between tables. This is the most hands-on SQL day with real query writing in the browser.</p>
+
+  <div id="d3-structure" class="sec-heading">🗂️ Tables, Rows & Columns — Visualised</div>
+  <p><strong>A table is a collection of related data organised into rows and columns.</strong> Every row is one record (one person, one product, one order). Every column is one attribute (name, price, date). The intersection of a row and column is one piece of data — a cell.</p>
+
+  <div class="db-table-visual">
+    <div class="dbt-header">
+      <span class="dbt-icon">📋</span>
+      <span class="dbt-title">Table: customers — 4 rows × 6 columns</span>
+    </div>
+    <div class="dbt-inner">
+      <table>
+        <thead>
+          <tr>
+            <th class="pk">🔑 id (PK)</th>
+            <th>first_name</th>
+            <th>last_name</th>
+            <th>email</th>
+            <th>city</th>
+            <th>joined_date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pk-val">1</td>
+            <td class="str-val">Emeka</td>
+            <td class="str-val">Johnson</td>
+            <td class="str-val">emeka@example.com</td>
+            <td class="str-val">Lagos</td>
+            <td class="str-val">2024-01-15</td>
+          </tr>
+          <tr>
+            <td class="pk-val">2</td>
+            <td class="str-val">Amina</td>
+            <td class="str-val">Bello</td>
+            <td class="str-val">amina@example.com</td>
+            <td class="str-val">Kano</td>
+            <td class="str-val">2024-02-03</td>
+          </tr>
+          <tr>
+            <td class="pk-val">3</td>
+            <td class="str-val">Chidi</td>
+            <td class="str-val">Okafor</td>
+            <td class="str-val">chidi@example.com</td>
+            <td class="str-val">Enugu</td>
+            <td class="str-val">2024-03-20</td>
+          </tr>
+          <tr>
+            <td class="pk-val">4</td>
+            <td class="str-val">Fatima</td>
+            <td class="str-val">Aliyu</td>
+            <td class="str-val">fatima@example.com</td>
+            <td class="str-val">Abuja</td>
+            <td class="str-val">2024-04-01</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dbt-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(245,158,11,0.6)"></div>PK = Primary Key (unique identifier)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(59,130,246,0.4)"></div>Column header = column name + data type</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(16,185,129,0.4)"></div>Each horizontal row = one customer record</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">SQL Data Types — What Goes in Each Column</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Data Type</th><th>What It Stores</th><th>Example</th><th>Real Column Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>INTEGER</code></td><td>Whole numbers</td><td><code>42</code>, <code>1000</code></td><td>id, age, quantity, year</td></tr>
+        <tr><td><code>TEXT</code> / <code>VARCHAR</code></td><td>Text strings</td><td><code>'Lagos'</code>, <code>'Emeka'</code></td><td>names, cities, emails, categories</td></tr>
+        <tr><td><code>REAL</code> / <code>FLOAT</code></td><td>Decimal numbers</td><td><code>88.5</code>, <code>350000.00</code></td><td>price, score, latitude, weight</td></tr>
+        <tr><td><code>BOOLEAN</code></td><td>True or false</td><td><code>true</code> / <code>false</code></td><td>is_active, in_stock, is_verified</td></tr>
+        <tr><td><code>DATE</code></td><td>Calendar date</td><td><code>2024-01-15</code></td><td>joined_date, birth_date, due_date</td></tr>
+        <tr><td><code>TIMESTAMP</code></td><td>Date + time</td><td><code>2024-01-15 14:30:00</code></td><td>created_at, last_login, sent_at</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="d3-keys" class="sec-heading">🔑 Primary Keys & Foreign Keys — The Heart of Relationships</div>
+
+  <div class="sub-heading">Primary Key (PK)</div>
+  <p>A <strong>primary key</strong> is a column (or combination of columns) that <em>uniquely identifies each row</em>. No two rows can have the same primary key. The database enforces this automatically — if you try to insert a duplicate, it throws an error.</p>
+
+  <div class="analogy">
+    <div class="analogy-label">🪪 Analogy — NIN Number</div>
+    <p>Your National Identification Number (NIN) is a primary key. No two Nigerians share the same NIN. Even if two people are named "Emeka Johnson" and were born on the same day — their NINs are different, so the government can distinguish them. The database uses the same concept for every row in every table.</p>
+  </div>
+
+  <ul class="prose">
+    <li><strong>Usually named <code>id</code></strong> and set to auto-increment (the database assigns it automatically: 1, 2, 3...)</li>
+    <li><strong>Can never be NULL</strong> — every row must have an identity</li>
+    <li><strong>Can never be duplicated</strong> — uniqueness is enforced at the database level</li>
+    <li><strong>Should never change</strong> — once assigned, the ID of a row stays forever</li>
+  </ul>
+
+  <div class="sub-heading">Foreign Key (FK) — Linking Tables Together</div>
+  <p>A <strong>foreign key</strong> is a column in one table that references the primary key in another table. This is how relationships are built. A foreign key says: <em>"this row belongs to that row over there."</em></p>
+
+  <div class="db-table-visual">
+    <div class="dbt-header">
+      <span class="dbt-icon">🔗</span>
+      <span class="dbt-title">Two tables linked by a foreign key: customers → orders</span>
+    </div>
+    <div class="dbt-inner">
+      <table>
+        <thead>
+          <tr>
+            <th class="pk">🔑 id (PK)</th>
+            <th>first_name</th>
+            <th>city</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="pk-val">1</td><td class="str-val">Emeka</td><td class="str-val">Lagos</td></tr>
+          <tr><td class="pk-val">2</td><td class="str-val">Amina</td><td class="str-val">Kano</td></tr>
+          <tr><td class="pk-val">3</td><td class="str-val">Chidi</td><td class="str-val">Enugu</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dbt-header" style="border-top:1px solid var(--border)">
+      <span class="dbt-icon">📦</span>
+      <span class="dbt-title">Table: orders — customer_id links to customers.id</span>
+    </div>
+    <div class="dbt-inner">
+      <table>
+        <thead>
+          <tr>
+            <th class="pk">🔑 id (PK)</th>
+            <th class="fk">🔗 customer_id (FK)</th>
+            <th>product</th>
+            <th>amount</th>
+            <th>status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="pk-val">101</td><td class="fk-val">1</td><td class="str-val">Samsung A55</td><td class="num-val">350000</td><td class="str-val">delivered</td></tr>
+          <tr><td class="pk-val">102</td><td class="fk-val">1</td><td class="str-val">USB-C Cable</td><td class="num-val">3500</td><td class="str-val">shipped</td></tr>
+          <tr><td class="pk-val">103</td><td class="fk-val">2</td><td class="str-val">HP Laptop</td><td class="num-val">580000</td><td class="str-val">processing</td></tr>
+          <tr><td class="pk-val">104</td><td class="fk-val">3</td><td class="str-val">Speaker</td><td class="num-val">25000</td><td class="str-val">delivered</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dbt-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(245,158,11,0.7)"></div>🔑 PK — Primary Key (unique per table)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(16,185,129,0.7)"></div>🔗 FK — Foreign Key (points to another table's PK)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(59,130,246,0.3)"></div>customer_id: 1 in orders → Emeka's row in customers</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">Relationship Types</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Meaning</th><th>Example</th><th>How to Model It</th></tr></thead>
+      <tbody>
+        <tr><td><strong>One-to-One</strong></td><td>One record relates to exactly one other</td><td>One user has one passport</td><td>FK in either table</td></tr>
+        <tr><td><strong>One-to-Many</strong></td><td>One record relates to many others</td><td>One customer has many orders</td><td>FK in the "many" table (orders.customer_id)</td></tr>
+        <tr><td><strong>Many-to-Many</strong></td><td>Many records relate to many others</td><td>Students enrol in many courses; courses have many students</td><td>Junction/bridge table (enrollments with student_id + course_id)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="d3-practical" class="sec-heading">⚙️ Day 3 Practical Session — JOIN Queries</div>
+
+  <div class="practical-banner">
+    <span class="pb-icon">🧪</span>
+    <div>
+      <div class="pb-title">Tool: SQLiteOnline.com — today we write JOIN queries</div>
+      <div class="pb-text">A JOIN combines data from two tables using the foreign key relationship. This is where the real power of relational databases becomes visible.</div>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-label">Set up both tables first</span><span class="code-lang lang-sql">SQL</span></div>
+    <div class="code-body"><pre><span class="kw">CREATE TABLE</span> <span class="tbl">customers</span> (
+    id         <span class="type">INTEGER</span> <span class="kw2">PRIMARY KEY</span> <span class="kw2">AUTOINCREMENT</span>,
+    first_name <span class="type">TEXT</span> <span class="kw2">NOT NULL</span>,
+    city       <span class="type">TEXT</span>
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tbl">orders</span> (
+    id          <span class="type">INTEGER</span> <span class="kw2">PRIMARY KEY</span> <span class="kw2">AUTOINCREMENT</span>,
+    customer_id <span class="type">INTEGER</span>,
+    product     <span class="type">TEXT</span>,
+    amount      <span class="type">REAL</span>,
+    status      <span class="type">TEXT</span>
+);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">customers</span> (<span class="col">first_name</span>, <span class="col">city</span>) <span class="kw">VALUES</span>
+    (<span class="str">'Emeka'</span>, <span class="str">'Lagos'</span>), (<span class="str">'Amina'</span>, <span class="str">'Kano'</span>), (<span class="str">'Chidi'</span>, <span class="str">'Enugu'</span>);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">orders</span> (<span class="col">customer_id</span>, <span class="col">product</span>, <span class="col">amount</span>, <span class="col">status</span>) <span class="kw">VALUES</span>
+    (<span class="num">1</span>, <span class="str">'Samsung A55'</span>, <span class="num">350000</span>, <span class="str">'delivered'</span>),
+    (<span class="num">1</span>, <span class="str">'USB-C Cable'</span>, <span class="num">3500</span>,   <span class="str">'shipped'</span>),
+    (<span class="num">2</span>, <span class="str">'HP Laptop'</span>,   <span class="num">580000</span>, <span class="str">'processing'</span>),
+    (<span class="num">3</span>, <span class="str">'Speaker'</span>,     <span class="num">25000</span>,  <span class="str">'delivered'</span>);</pre></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-label">JOIN — Combine customers and orders</span><span class="code-lang lang-sql">SQL</span></div>
+    <div class="code-body"><pre><span class="cm">-- Show every order WITH the customer's name and city</span>
+<span class="kw">SELECT</span>
+    <span class="col">c.first_name</span>  <span class="kw2">AS</span> <span class="col">customer</span>,
+    <span class="col">c.city</span>,
+    <span class="col">o.product</span>,
+    <span class="col">o.amount</span>,
+    <span class="col">o.status</span>
+<span class="kw">FROM</span> <span class="tbl">orders</span> o
+<span class="kw">JOIN</span> <span class="tbl">customers</span> c <span class="kw">ON</span> <span class="col">o.customer_id</span> <span class="op">=</span> <span class="col">c.id</span>;
+
+<span class="cm">-- Show only Emeka's orders</span>
+<span class="kw">SELECT</span> <span class="col">c.first_name</span>, <span class="col">o.product</span>, <span class="col">o.amount</span>
+<span class="kw">FROM</span> <span class="tbl">orders</span> o
+<span class="kw">JOIN</span> <span class="tbl">customers</span> c <span class="kw">ON</span> <span class="col">o.customer_id</span> <span class="op">=</span> <span class="col">c.id</span>
+<span class="kw">WHERE</span> <span class="col">c.first_name</span> <span class="op">=</span> <span class="str">'Emeka'</span>;
+
+<span class="cm">-- Total amount spent per customer</span>
+<span class="kw">SELECT</span> <span class="col">c.first_name</span>, <span class="fn">SUM</span>(<span class="col">o.amount</span>) <span class="kw2">AS</span> <span class="col">total_spent</span>
+<span class="kw">FROM</span> <span class="tbl">orders</span> o
+<span class="kw">JOIN</span> <span class="tbl">customers</span> c <span class="kw">ON</span> <span class="col">o.customer_id</span> <span class="op">=</span> <span class="col">c.id</span>
+<span class="kw">GROUP BY</span> <span class="col">c.first_name</span>
+<span class="kw">ORDER BY</span> <span class="col">total_spent</span> <span class="kw2">DESC</span>;</pre></div>
+  </div>
+
+  <div class="info-box link">
+    <span class="info-icon">🔗</span>
+    <div class="info-content">
+      <div class="info-title">Visualise Your Table Relationships</div>
+      <div class="info-text">Go to <a href="https://dbdiagram.io" target="_blank">dbdiagram.io</a> — draw the customers and orders tables visually. Click "+" to add a table, drag from customer_id to customers.id to draw the relationship line. Great for showing the student how data connects visually.</div>
+    </div>
+  </div>
+
+  <!-- DAY 3 ASSIGNMENT -->
+  <div id="d3-assignment">
+  <div class="assignment-box">
+    <div class="assignment-label">📝 Day 3 Assignment</div>
+    <div class="assignment-title">Design Tables + Write Real Queries</div>
+    <ul class="q-list">
+      <li class="q-item">
+        <div class="q-num">Question 1 — Design</div>
+        <div class="q-text">Design the database tables for a simple school system. You need 3 tables: <code>students</code>, <code>courses</code>, and <code>enrollments</code> (the junction table). For each table, list: the column names, their data types, which is the Primary Key, and which columns are Foreign Keys. Draw this as a diagram (on paper or using dbdiagram.io).</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Question 2 — Practical</div>
+        <div class="q-text">On SQLiteOnline.com, build the school database from Q1. Insert at least 4 students, 3 courses, and 5 enrollment records (some students take multiple courses). Write these queries: (a) all students enrolled in a specific course, (b) all courses a specific student is taking, (c) count of students per course.</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Question 3 — Concepts</div>
+        <div class="q-text">Answer these in your own words: (a) What happens if you try to INSERT a row with the same Primary Key as an existing row? (b) What is the purpose of AUTOINCREMENT? (c) If you DELETE a customer from the customers table, what should happen to their orders — and why does this matter?</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Bonus Question</div>
+        <div class="q-text">Add an <code>UPDATE</code> and a <code>DELETE</code> query to your school database. Update one student's city. Delete one enrollment (not the student — just their enrollment in one course). Write both queries and screenshot the result before and after.</div>
+      </li>
+    </ul>
+  </div>
+  </div>
+
+  <!-- DAY 3 ANSWERS -->
+  <div id="d3-answers" class="answer-key">
+    <div class="ak-label">🔑 Teacher's Answer Key — Day 3</div>
+    <div class="ak-title">Model Answers for Evaluation</div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q1 — School Database Design</div>
+      <div class="answer-code"><span class="cm">-- Table 1: students</span>
+id        INTEGER  PRIMARY KEY AUTOINCREMENT
+name      TEXT     NOT NULL
+age       INTEGER
+city      TEXT
+email     TEXT
+
+<span class="cm">-- Table 2: courses</span>
+id        INTEGER  PRIMARY KEY AUTOINCREMENT
+title     TEXT     NOT NULL
+teacher   TEXT
+credits   INTEGER
+
+<span class="cm">-- Table 3: enrollments (junction table)</span>
+id           INTEGER  PRIMARY KEY AUTOINCREMENT
+student_id   INTEGER  FOREIGN KEY → students.id
+course_id    INTEGER  FOREIGN KEY → courses.id
+enrolled_on  TEXT     (date)
+grade        REAL</div>
+      <div class="answer-text" style="margin-top:10px;"><strong>Award full marks if:</strong> all 3 tables present, PK on each, enrollments has both student_id and course_id as foreign keys, reasonable data types throughout. Diagram doesn't need to be perfect — lines connecting the tables is sufficient.</div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q2 — School DB Queries</div>
+      <div class="answer-code"><span class="cm">-- (a) All students enrolled in "Mathematics"</span>
+<span class="kw">SELECT</span> <span class="col">s.name</span>, <span class="col">s.city</span>, <span class="col">e.grade</span>
+<span class="kw">FROM</span> <span class="tbl">enrollments</span> e
+<span class="kw">JOIN</span> <span class="tbl">students</span> s <span class="kw">ON</span> <span class="col">e.student_id</span> <span class="op">=</span> <span class="col">s.id</span>
+<span class="kw">JOIN</span> <span class="tbl">courses</span> c <span class="kw">ON</span> <span class="col">e.course_id</span> <span class="op">=</span> <span class="col">c.id</span>
+<span class="kw">WHERE</span> <span class="col">c.title</span> <span class="op">=</span> <span class="str">'Mathematics'</span>;
+
+<span class="cm">-- (b) All courses student Emeka is taking</span>
+<span class="kw">SELECT</span> <span class="col">c.title</span>, <span class="col">c.teacher</span>, <span class="col">e.grade</span>
+<span class="kw">FROM</span> <span class="tbl">enrollments</span> e
+<span class="kw">JOIN</span> <span class="tbl">students</span> s <span class="kw">ON</span> <span class="col">e.student_id</span> <span class="op">=</span> <span class="col">s.id</span>
+<span class="kw">JOIN</span> <span class="tbl">courses</span> c <span class="kw">ON</span> <span class="col">e.course_id</span> <span class="op">=</span> <span class="col">c.id</span>
+<span class="kw">WHERE</span> <span class="col">s.name</span> <span class="op">=</span> <span class="str">'Emeka Johnson'</span>;
+
+<span class="cm">-- (c) Count of students per course</span>
+<span class="kw">SELECT</span> <span class="col">c.title</span>, <span class="fn">COUNT</span>(<span class="col">e.student_id</span>) <span class="kw2">AS</span> <span class="col">student_count</span>
+<span class="kw">FROM</span> <span class="tbl">enrollments</span> e
+<span class="kw">JOIN</span> <span class="tbl">courses</span> c <span class="kw">ON</span> <span class="col">e.course_id</span> <span class="op">=</span> <span class="col">c.id</span>
+<span class="kw">GROUP BY</span> <span class="col">c.title</span>;</div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Q3 — Concept Questions</div>
+      <div class="answer-text">
+        <strong>(a) Duplicate Primary Key:</strong> The database throws an error immediately and rejects the insert. The row is not added. This is called a "PRIMARY KEY constraint violation." The data remains unchanged — the error protects integrity.<br><br>
+        <strong>(b) AUTOINCREMENT:</strong> Automatically assigns the next available number as the ID. You don't have to manually track "what number am I up to." The database manages it. Every new row gets a unique, incrementing ID: 1, 2, 3, 4... and it never reuses a number even if rows are deleted.<br><br>
+        <strong>(c) Deleting a customer with orders:</strong> If orders still reference that customer_id via a foreign key, one of two things happens: (1) If CASCADE DELETE is set — all that customer's orders are automatically deleted too. (2) If no cascade — the database rejects the delete and throws a "foreign key constraint" error, protecting the orphaned orders. This matters because you don't want orders in the database pointing to a customer that no longer exists — that's called an "orphaned record" and it corrupts data integrity.
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- DAY 4 -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="day4" class="day-section day-4">
+  <div class="day-header">
+    <span class="day-chip">Day 04</span>
+    <span class="day-track">// architecture capstone</span>
+  </div>
+  <h2 class="day-title">Connection Strings & Why DBs Live Separately</h2>
+  <p class="day-tagline">Today the student learns how applications talk to databases — through connection strings — and why the database always runs as its own separate service, not bundled inside the app. We end with a real cloud database and live connection.</p>
+
+  <div id="d4-connstr" class="sec-heading">🔌 Connection Strings — The Address + Key to Your Database</div>
+
+  <p>A <strong>connection string</strong> is a single text value that contains everything an application needs to find and authenticate to a database: the host (where it lives), the port (which door), the database name (which database on that server), and the credentials (username + password).</p>
+
+  <div class="analogy">
+    <div class="analogy-label">📬 Analogy — A Full Delivery Address</div>
+    <p>A connection string is like a complete shipping address: Street (host), House Number (port), Apartment Name (database name), Security Code to get in (username + password). Without any one part, the delivery fails. With all parts, your app finds and opens the database every time.</p>
+  </div>
+
+  <div class="sub-heading">Anatomy of a Connection String</div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-label">PostgreSQL Connection String — Annotated</span><span class="code-lang lang-conn">Connection String</span></div>
+    <div class="code-body"><pre><span class="cm">postgresql://username:password@host:port/database_name</span>
+
+<span class="cm">Real example from Neon.tech (free cloud PostgreSQL):</span>
+postgresql://emeka:<span class="str">mypassword123</span>@ep-cool-shape-123.us-east-1.aws.neon.tech:5432/schooldb
+
+<span class="cm">Breaking it apart:</span>
+postgresql://   <span class="cm">← Protocol (which database system)</span>
+emeka           <span class="cm">← Username (who is connecting)</span>
+mypassword123   <span class="cm">← Password (their secret key)</span>
+@               <span class="cm">← Separator between credentials and location</span>
+ep-cool-shape-123.us-east-1.aws.neon.tech  <span class="cm">← Host (where the DB server lives)</span>
+:5432           <span class="cm">← Port (PostgreSQL default port)</span>
+/schooldb       <span class="cm">← Database name (one server can host many databases)</span></pre></div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-label">Other Database Connection String Formats</span><span class="code-lang lang-conn">Connection Strings</span></div>
+    <div class="code-body"><pre><span class="cm">MySQL:</span>
+mysql://username:password@localhost:3306/mydb
+
+<span class="cm">MongoDB:</span>
+mongodb+srv://username:password@cluster0.abc123.mongodb.net/mydb
+
+<span class="cm">SQLite (local file — no network needed):</span>
+sqlite:///./mydata.db     <span class="cm">← just a file path — no host or password</span>
+
+<span class="cm">Redis:</span>
+redis://:password@localhost:6379/0</pre></div>
+  </div>
+
+  <div class="sub-heading">Default Ports to Know</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Database</th><th>Default Port</th><th>Can You Change It?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PostgreSQL</strong></td><td><code>5432</code></td><td>Yes — but rarely needed</td></tr>
+        <tr><td><strong>MySQL</strong></td><td><code>3306</code></td><td>Yes — but rarely needed</td></tr>
+        <tr><td><strong>MongoDB</strong></td><td><code>27017</code></td><td>Yes</td></tr>
+        <tr><td><strong>Redis</strong></td><td><code>6379</code></td><td>Yes</td></tr>
+        <tr><td><strong>SQLite</strong></td><td>No port — it's a file</td><td>N/A</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="d4-separate" class="sec-heading">🏗️ Why Databases Live on Their Own Server</div>
+  <p>A beginner instinct is to run everything together: web server + API + database all on one machine. This is fine for learning. In any real system, <strong>the database is always a separate service</strong>. Here's why.</p>
+
+  <div class="sub-heading">Reason 1: Scaling Independently</div>
+  <p>Your web server handles HTTP requests. Your database handles data storage. These have completely different resource needs. A database needs a lot of <strong>RAM and disk I/O</strong>. A web server needs <strong>CPU and network throughput</strong>. Separating them lets you scale each one independently — add more web servers without touching the database, or upgrade the database server without redeploying the app.</p>
+
+  <div class="sub-heading">Reason 2: Security Isolation</div>
+  <p>If your web server is hacked, the attacker should not automatically have direct access to your database. By running the database on a separate machine inside a private network — with no public internet access — you add a security layer. The database only accepts connections from the app server's IP address.</p>
+
+  <div class="sub-heading">Reason 3: Multiple Apps, One Database</div>
+  <p>One database can serve many applications simultaneously: the customer-facing website, the mobile app, the internal admin dashboard, the analytics dashboard — all connect to the same database via their own connection strings with appropriate permissions.</p>
+
+  <div class="real-world">
+    <div class="rw-header">
+      <div class="rw-dot" style="background:#ec4899"></div>
+      <div class="rw-dot" style="background:#ec4899; opacity:0.5"></div>
+      <div class="rw-dot" style="background:#ec4899; opacity:0.2"></div>
+      <span class="rw-title-text" style="margin-left:6px;">real world — 3-tier architecture of a Nigerian fintech app</span>
+    </div>
+    <div class="rw-body">
+      <div class="rw-scenario">How a Paystack-like payment app is structured across 3 separate layers</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#ec4899">→</span><strong>Tier 1 — Frontend (Client):</strong> The React website or Flutter mobile app. Runs on the user's device. Never talks directly to the database. Only talks to the API.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#ec4899">→</span><strong>Tier 2 — Backend API (Application Server):</strong> A Node.js or Python server running on a cloud VM (e.g. AWS EC2 or Railway.app). Receives requests from the frontend, processes business logic, then queries the database using a connection string.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#ec4899">→</span><strong>Tier 3 — Database:</strong> PostgreSQL running on a dedicated database server (e.g. AWS RDS or Neon.tech). Only accessible from the app server — not the public internet. Stores all transactions, accounts, and user data.</div>
+      <div class="rw-item"><span class="rw-bullet" style="color:#ec4899">→</span>The database connection string lives as an <strong>environment variable</strong> on the app server — never hardcoded in the code, never pushed to GitHub. This is a critical security practice.</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">Environment Variables — Keeping Connection Strings Safe</div>
+  <p>A connection string contains a username and password. <strong>You never put it directly in your code.</strong> Instead, you store it as an environment variable — a named value the operating system holds — and your code reads it at runtime.</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-label">Environment Variable — How it works</span><span class="code-lang lang-shell">Shell / .env</span></div>
+    <div class="code-body"><pre><span class="cm"># .env file (never committed to GitHub)</span>
+DATABASE_URL=postgresql://emeka:mypassword123@mydb.neon.tech:5432/schooldb
+JWT_SECRET=supersecretkey123
+PORT=3000
+
+<span class="cm"># Your app reads it like this (Node.js example):</span>
+<span class="cm"># const db = new Client(process.env.DATABASE_URL)</span>
+
+<span class="cm"># Your .gitignore file should always contain:</span>
+.env</pre></div>
+  </div>
+
+  <div id="d4-practical" class="sec-heading">⚙️ Day 4 Practical Session — Create a Real Cloud Database</div>
+
+  <div class="practical-banner">
+    <span class="pb-icon">☁️</span>
+    <div>
+      <div class="pb-title">Tool: Neon.tech — Free PostgreSQL database in the cloud</div>
+      <div class="pb-text">Neon gives you a real PostgreSQL database accessible over the internet, with a real connection string — for free. This is the closest thing to a production database a beginner can get without paying.</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">Step-by-Step: Create Your First Cloud Database on Neon</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Sign Up for Neon</div>
+        <p class="step-desc">Go to <strong>https://neon.tech</strong>. Click "Sign Up." Use GitHub login (easiest) or email. Free tier gives you 1 project, 1 database, 0.5GB storage — plenty for learning.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Create a New Project</div>
+        <p class="step-desc">After login, click "New Project." Name it <code>school-db</code>. Select a region (US East is fine — closest available). Click Create. Neon provisions your PostgreSQL database in about 10 seconds.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Find Your Connection String</div>
+        <p class="step-desc">On the project dashboard, you'll see a "Connection Details" section. Look for the "Connection string" — it starts with <code>postgresql://</code>. Click the copy icon. This is your database's full address.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Open the SQL Editor in Neon</div>
+        <p class="step-desc">Click "SQL Editor" in the left sidebar. This is a built-in query tool — just like SQLiteOnline but connected to your real cloud database. Type and run SQL here directly.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Create a Table and Insert Data</div>
+        <p class="step-desc">Run the SQL below in the Neon SQL editor. This creates a real table in your real PostgreSQL cloud database.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">Connect with TablePlus (Optional — Advanced)</div>
+        <p class="step-desc">Download TablePlus from <strong>https://tableplus.com</strong>. Click "Create new connection" → PostgreSQL. Paste your Neon connection string. Click Connect. You can now visually browse your cloud database like a spreadsheet.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-label">Run this in Neon's SQL Editor</span><span class="code-lang lang-sql">PostgreSQL</span></div>
+    <div class="code-body"><pre><span class="cm">-- Create a real table in your cloud database</span>
+<span class="kw">CREATE TABLE</span> <span class="tbl">students</span> (
+    id         <span class="type">SERIAL</span> <span class="kw2">PRIMARY KEY</span>,    <span class="cm">-- SERIAL = auto-increment in PostgreSQL</span>
+    name       <span class="type">VARCHAR</span>(<span class="num">100</span>) <span class="kw2">NOT NULL</span>,
+    email      <span class="type">VARCHAR</span>(<span class="num">150</span>) <span class="kw2">UNIQUE</span>,
+    city       <span class="type">VARCHAR</span>(<span class="num">80</span>),
+    enrolled   <span class="type">BOOLEAN</span> <span class="kw2">DEFAULT</span> <span class="kw">true</span>,
+    created_at <span class="type">TIMESTAMP</span> <span class="kw2">DEFAULT</span> <span class="fn">NOW</span>()
+);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">students</span> (<span class="col">name</span>, <span class="col">email</span>, <span class="col">city</span>) <span class="kw">VALUES</span>
+    (<span class="str">'Emeka Johnson'</span>,  <span class="str">'emeka@school.com'</span>,  <span class="str">'Lagos'</span>),
+    (<span class="str">'Amina Bello'</span>,    <span class="str">'amina@school.com'</span>,  <span class="str">'Kano'</span>),
+    (<span class="str">'Chidi Okafor'</span>,   <span class="str">'chidi@school.com'</span>,  <span class="str">'Enugu'</span>);
+
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">students</span>;
+
+<span class="cm">-- Notice: created_at was set automatically by NOW() — the database timestamp</span></pre></div>
+  </div>
+
+  <div class="info-box warn">
+    <span class="info-icon">⚠️</span>
+    <div class="info-content">
+      <div class="info-title">Security Reminder for the Student</div>
+      <div class="info-text">Your Neon connection string contains your password. Never share it publicly. Never paste it into a GitHub file. If you accidentally expose it — go to Neon dashboard → Reset Password immediately. This habit starts on Day 1 of real development.</div>
+    </div>
+  </div>
+
+  <!-- DAY 4 ASSIGNMENT -->
+  <div id="d4-assignment">
+  <div class="assignment-box">
+    <div class="assignment-label">📝 Day 4 Capstone Assignment</div>
+    <div class="assignment-title">Cloud Database + Full Architecture Understanding</div>
+    <ul class="q-list">
+      <li class="q-item">
+        <div class="q-num">Task 1 — Neon Practical</div>
+        <div class="q-text">Create a Neon.tech account and a new project. In the SQL Editor, create a table called <code>employees</code> with columns: id, name, department, salary, hire_date. Insert 5 employees across at least 3 departments. Run 3 queries: (a) all employees, (b) employees in one department, (c) average salary per department. Screenshot all results including the Neon dashboard showing your project name.</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Task 2 — Connection String</div>
+        <div class="q-text">Find your Neon connection string. Write down (do not share your real password — you can redact it as ***): the host, port, database name, and username. Explain in your own words what each part does. Why should this string never be committed to a public GitHub repository?</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Task 3 — Architecture Diagram</div>
+        <div class="q-text">Draw (on paper or digitally) the 3-tier architecture of a simple e-commerce app like Jumia. Label: (1) what the user sees and uses, (2) the server/API that handles business logic, (3) the database. Draw arrows showing which layers communicate with which. Label what travels along each arrow (HTML? JSON? SQL query? Result set?).</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Task 4 — Final Concepts</div>
+        <div class="q-text">Answer in your own words: (a) Why does a banking app keep its database completely separate from its web server? Give 2 reasons. (b) What is an environment variable and why do developers use them for database passwords? (c) One database server can host many separate databases. Give a real-world example of when a company would need more than one database on the same server.</div>
+      </li>
+      <li class="q-item">
+        <div class="q-num">Final Challenge — Capstone Reflection</div>
+        <div class="q-text">Write a paragraph (minimum 8 sentences) explaining to a complete beginner: what a database is, the difference between SQL and NoSQL with a real example for each, what a primary key and foreign key do, and how an app connects to a database. Use analogies and real-world apps in your explanation. No bullet points — write it as flowing text.</div>
+      </li>
+    </ul>
+  </div>
+  </div>
+
+  <!-- DAY 4 ANSWERS -->
+  <div id="d4-answers" class="answer-key">
+    <div class="ak-label">🔑 Teacher's Answer Key — Day 4 Capstone</div>
+    <div class="ak-title">Model Answers for Evaluation</div>
+
+    <div class="answer-item">
+      <div class="answer-q">Task 1 — Neon Practical (Evaluate Screenshots)</div>
+      <div class="answer-text"><strong>SQL to verify:</strong></div>
+      <div class="answer-code"><span class="kw">CREATE TABLE</span> <span class="tbl">employees</span> (
+    id         <span class="type">SERIAL</span> <span class="kw2">PRIMARY KEY</span>,
+    name       <span class="type">VARCHAR</span>(<span class="num">100</span>),
+    department <span class="type">VARCHAR</span>(<span class="num">80</span>),
+    salary     <span class="type">REAL</span>,
+    hire_date  <span class="type">DATE</span>
+);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">employees</span> (<span class="col">name</span>, <span class="col">department</span>, <span class="col">salary</span>, <span class="col">hire_date</span>) <span class="kw">VALUES</span>
+    (<span class="str">'Adaeze Nwosu'</span>,   <span class="str">'Engineering'</span>, <span class="num">450000</span>, <span class="str">'2022-03-01'</span>),
+    (<span class="str">'Biodun Adeyemi'</span>, <span class="str">'Marketing'</span>,   <span class="num">320000</span>, <span class="str">'2021-07-15'</span>),
+    (<span class="str">'Chuka Eze'</span>,      <span class="str">'Engineering'</span>, <span class="num">500000</span>, <span class="str">'2020-01-10'</span>),
+    (<span class="str">'Damilola Ajayi'</span>, <span class="str">'Marketing'</span>,   <span class="num">280000</span>, <span class="str">'2023-02-20'</span>),
+    (<span class="str">'Efe Omondi'</span>,     <span class="str">'HR'</span>,          <span class="num">260000</span>, <span class="str">'2022-11-05'</span>);
+
+<span class="cm">-- (a) All employees</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cm">-- (b) Engineering dept only</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="col">department</span> <span class="op">=</span> <span class="str">'Engineering'</span>;
+
+<span class="cm">-- (c) Average salary per department</span>
+<span class="kw">SELECT</span> <span class="col">department</span>, <span class="fn">AVG</span>(<span class="col">salary</span>) <span class="kw2">AS</span> <span class="col">avg_salary</span>, <span class="fn">COUNT</span>(<span class="op">*</span>) <span class="kw2">AS</span> <span class="col">headcount</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">GROUP BY</span> <span class="col">department</span>
+<span class="kw">ORDER BY</span> <span class="col">avg_salary</span> <span class="kw2">DESC</span>;</div>
+      <div class="answer-text" style="margin-top:8px;"><strong>Evaluate:</strong> Screenshot should show Neon SQL Editor with the project visible, queries running successfully, correct result rows. Engineering avg should be ₦475,000. Marketing avg: ₦300,000. HR avg: ₦260,000.</div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Task 2 — Connection String Breakdown</div>
+      <div class="answer-text">
+        <strong>Model breakdown (using Neon example):</strong><br>
+        postgresql://emeka:***@ep-cool-shape.us-east-1.aws.neon.tech:5432/schooldb<br><br>
+        <strong>host:</strong> ep-cool-shape.us-east-1.aws.neon.tech → The internet address of the database server. Like a postal address.<br>
+        <strong>port:</strong> 5432 → The specific door on that server where PostgreSQL is listening. Like an apartment number.<br>
+        <strong>database name:</strong> schooldb → Which database on that server. One server can host many databases.<br>
+        <strong>username:</strong> emeka → Which user account is connecting. Different users have different permissions.<br><br>
+        <strong>Why never commit to GitHub:</strong> GitHub is public (or accessible to others). Anyone who finds this string can connect to your database and read, modify, or delete all your data. Once exposed, you must rotate (change) the password immediately.
+      </div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Task 3 — Architecture Diagram Evaluation Rubric</div>
+      <div class="answer-text">
+        <strong>Award full marks if diagram shows:</strong><br>
+        ✓ 3 distinct tiers labeled: Client / Frontend | API / App Server | Database<br>
+        ✓ Arrow from Client → API labeled with what travels (HTTP request / JSON)<br>
+        ✓ Arrow from API → Database labeled (SQL query / connection string)<br>
+        ✓ Arrow back from Database → API (result set / rows of data)<br>
+        ✓ Arrow back from API → Client (JSON response / HTML)<br>
+        ✓ Note that Client NEVER connects directly to the Database<br><br>
+        <strong>Partial credit:</strong> 2 tiers correct, arrows correct but labels missing.
+      </div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Task 4 — Final Concepts</div>
+      <div class="answer-text">
+        <strong>(a) Separate database for banking — 2 reasons:</strong><br>
+        Security: If the web server is compromised, the database is still on a separate internal network inaccessible from the internet. The attacker would need to breach a second system.<br>
+        Scaling: The database needs large RAM and fast storage I/O; the web server needs network throughput and CPU. Separating lets you optimise each independently — adding more web servers without upgrading the database, or vice versa.<br><br>
+        <strong>(b) Environment variable:</strong> A named value stored in the operating system's environment — not in your code files. Developers store passwords and API keys here because code files get pushed to GitHub (which can be public), but environment variables stay only on the server they're configured on. Any developer can read the code without seeing the real credentials.<br><br>
+        <strong>(c) Multiple databases on one server:</strong> A software company like Interswitch might run: a <code>payments</code> database, a <code>users</code> database, and a <code>analytics</code> database all on the same PostgreSQL server. They're kept separate so: different teams access different databases, a bug in one doesn't affect another, backups and access control can be managed per-database.
+      </div>
+    </div>
+
+    <div class="answer-item">
+      <div class="answer-q">Final Challenge — Capstone Reflection Rubric</div>
+      <div class="answer-text">
+        <strong>Award full marks if the paragraph:</strong><br>
+        ✓ Defines a database accurately (organised, persistent storage for apps)<br>
+        ✓ Gives a concrete real-world SQL example (e.g. bank using PostgreSQL for accounts)<br>
+        ✓ Gives a concrete real-world NoSQL example (e.g. Jumia using MongoDB for products)<br>
+        ✓ Explains primary key using an analogy (NIN, account number, etc.)<br>
+        ✓ Explains foreign key as a link between tables<br>
+        ✓ Mentions connection string and how apps connect<br>
+        ✓ At least 8 sentences — deduct if significantly shorter<br>
+        ✓ No unexplained jargon — technical terms must be followed by plain-English explanation<br><br>
+        <strong>Model opening:</strong> "A database is like a very organised and permanent filing cabinet that an app uses to store all its information safely — even when the app is turned off, the data stays there waiting. Unlike a spreadsheet, a database can serve thousands of users at the same time without slowing down or corrupting the data..."
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+const sections = document.querySelectorAll('[id]');
+const navItems = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 130) current = s.id;
+  });
+  navItems.forEach(item => {
+    item.classList.remove('active');
+    if (item.getAttribute('href') === '#' + current) item.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
